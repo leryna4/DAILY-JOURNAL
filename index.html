@@ -1,121 +1,464 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daily Routine 🌷</title>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-<style>
-:root{--pink:#e9aeba;--rose:#d88d9e;--light:#fff0f3;--cream:#fffaf5;--brown:#76565d}
-*{box-sizing:border-box}
-body{margin:0;color:var(--brown);font-family:Quicksand,sans-serif;background:linear-gradient(130deg,#ffe8ed,#fff8ef,#f8e9f0);background-size:300% 300%;animation:bg 18s ease infinite;min-height:100vh}
-@keyframes bg{50%{background-position:100% 50%}}
-button,input,textarea,select{font:inherit;color:inherit}
-button{border:0;border-radius:13px;padding:10px 15px;background:#f6d9df;cursor:pointer}
-button:hover{filter:brightness(.96)}
-input,textarea,select{width:100%;padding:11px;border:1px solid #edd9dd;border-radius:12px;background:#fffdfb;margin:5px 0}
-textarea{min-height:90px;resize:vertical}
-h1,h2,h3{font-family:"Playfair Display",serif}
-h2{margin:5px 0 15px}
-.hidden{display:none!important}
-.small{font-size:12px;opacity:.7}
-.stickers{font-size:23px;letter-spacing:5px}
-#opening{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(140deg,#f7d9e1,#fff4eb,#ead9e7);background-size:300% 300%;animation:bg 12s infinite}
-.open-card{width:min(480px,100%);text-align:center;padding:40px 25px;background:#ffffffb8;backdrop-filter:blur(12px);border:2px solid white;border-radius:32px;box-shadow:0 20px 60px #8c586522}
-.tulip{font-size:55px}
-.open-card h1{font-size:clamp(40px,10vw,66px);margin:12px}
-.open-button{background:#d58fa1;color:white;padding:14px 45px}
-#app{max-width:1050px;margin:auto;padding:15px}
-header{text-align:center;padding:20px;background:#fffaf3dd;border:1px solid white;border-radius:22px;margin-bottom:15px}
-header h1{font-size:38px;margin:5px}
-.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:15px}
-.nav button{font-size:12px}
-.panel{background:#fffdf9;border:1px solid #f1e1e1;border-radius:20px;padding:19px;margin:14px 0;box-shadow:0 7px 22px #a87b7b0b}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-.row{display:flex;align-items:center;gap:8px}
-.row>*{min-width:0}
-.row input{flex:1}
-.item{display:flex;align-items:center;gap:9px;padding:10px;border-bottom:1px dashed #efdde0}
-.item span{flex:1;overflow-wrap:anywhere}
-.item input[type=checkbox]{width:auto}
-.done{text-decoration:line-through;opacity:.45}
-.delete{background:#f9e5e7;padding:6px 10px}
-.progress{height:9px;border-radius:10px;background:#f2e6e5;overflow:hidden}
-.progress div{height:100%;background:#d99cac;width:0;transition:.3s}
-.moods,.water,.sticker-picker{display:flex;gap:7px;flex-wrap:wrap}
-.mood{font-size:24px;padding:9px;background:#fff0f3}
-.mood.selected{outline:2px solid #ce879a;background:#f4cbd5}
-.water button{font-size:26px;padding:8px;background:#f1f6f8}
-.water button.full{background:#d1ebf4}
-.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.day{padding:10px 1px;background:#fff2f4;border-radius:9px;font-size:12px}
-.day.marked{background:#eebcc9;text-decoration:line-through}
-.day.today{outline:2px solid #b8c9ae}
-.bookshelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:15px}
-.book-cover{min-height:220px;border:4px double #ffffffb8;border-radius:12px 18px 18px 12px;padding:18px 12px;text-align:center;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(130deg,#edbdca,#f9dfe3,#e9b4c2);box-shadow:5px 8px 12px #8d647025,inset 7px 0 9px #9a52601a;overflow:hidden}
-.book-cover:before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:#ffffff80}
-.book-cover h3{font-size:22px;overflow-wrap:anywhere}
-.book-cover img{max-width:100%;max-height:70px;object-fit:cover;border-radius:8px}
-.cover-green{background:linear-gradient(140deg,#c8d8bc,#f1ead7)}
-.cover-lilac{background:linear-gradient(140deg,#dcd0ed,#f7e1e9)}
-.cover-blue{background:linear-gradient(140deg,#c9e0eb,#f7e7e8)}
-.cover-peach{background:linear-gradient(140deg,#f5d1bd,#f9e9d6)}
-.book-stage{perspective:1600px;width:min(760px,100%);margin:20px auto}
-.book-spread{display:grid;grid-template-columns:1fr 1fr;position:relative;min-height:390px;filter:drop-shadow(0 12px 13px #76565d22)}
-.book-spread:after{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:12px;transform:translateX(-50%);background:linear-gradient(90deg,#c9a8a1,#fff5ed,#c9a8a1);z-index:3;pointer-events:none}
-.book-page{min-width:0;background:repeating-linear-gradient(#fffdf8 0px,#fffdf8 31px,#f1e6e3 32px);padding:27px 24px;min-height:390px;position:relative;overflow-wrap:anywhere;border:1px solid #e8d8d0}
-.book-page:first-child{border-radius:12px 0 0 12px;box-shadow:inset -12px 0 15px -15px #76565d}
-.book-page:last-child{border-radius:0 12px 12px 0;box-shadow:inset 12px 0 15px -15px #76565d}
-.book-page h2{font-size:22px}
-.page-text{white-space:pre-wrap;line-height:2;font-size:14px}
-.page-number{position:absolute;bottom:12px;font-size:11px;opacity:.45}
-.book-page:first-child .page-number{left:20px}
-.book-page:last-child .page-number{right:20px}
-.flip-left{animation:flipL .4s ease}
-.flip-right{animation:flipR .4s ease}
-@keyframes flipL{to{transform:rotateY(-12deg);opacity:.6}}
-@keyframes flipR{to{transform:rotateY(12deg);opacity:.6}}
-.flip-controls{display:flex;justify-content:center;align-items:center;gap:15px;margin:15px}
-.sticker{font-size:25px;padding:6px;background:#fff0f3}
-footer{text-align:center;padding:25px;font-size:12px}
-@media(max-width:540px){.book-spread{min-height:340px}.book-page{min-height:340px;padding:20px 13px}.book-page h2{font-size:17px}.page-text{font-size:12px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7dce5">
+
+  <title>Daily Routine Journal 🌷</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-<section id="opening">
- <div class="open-card">
-  <div class="tulip">🌷 🌷 🌷</div>
-  <p class="small">A LITTLE BOOK OF MY DAYS</p>
-  <h1>Daily Routine</h1>
-  <i>My Routine During the Holidays</i>
-  <p class="stickers">🧸 🎀 🦢 🌼 🐇</p>
-  <p id="openingDate"></p>
-  <button class="open-button" onclick="enterApp()">OPEN MY JOURNAL ♡</button>
-  <div style="text-align:left;margin-top:20px">
-   <label class="small">Opening music</label>
-   <input type="file" accept="audio/*" onchange="audioFile(event,'openingMusic')">
-   <audio id="openingMusic" controls style="width:100%"></audio>
-  </div>
-  <p class="small">made with love and little memories ✿</p>
- </div>
-</section>
+  <!-- OPENING PAGE -->
+  <section id="opening" class="opening">
 
-<main id="app" class="hidden">
-<header>
- <div class="stickers">🌷 🎀 🧸 🦢</div>
- <h1>Daily Routine</h1>
- <i>My Routine During the Holidays</i>
- <p id="dateText"></p>
- <nav class="nav">
-  <button onclick="section('journal')">♡ Daily Journal</button>
-  <button onclick="section('calendarSection')">♡ Calendar</button>
-  <button onclick="section('books')">♡ Bookshelf</button>
-  <button onclick="section('music')">♡ Music</button>
-  <button onclick="section('settings')">♡ Settings</button>
- </nav>
-</header>
+    <div class="opening-card">
 
-<section id="journal">
- <div class="panel">
-  <h2>☁️ A
+      <div class="tulips">🌷 🌷 🌷</div>
+
+      <p class="opening-small">A LITTLE BOOK OF MY DAYS</p>
+
+      <h1>Daily Routine</h1>
+
+      <p class="subtitle">
+        My Routine During the Holidays
+      </p>
+
+      <div class="decoration">
+        🎀 🧸 🦢 🌼 🐇
+      </div>
+
+      <p id="openingDate"></p>
+
+      <button id="openButton" class="open-button">
+        OPEN MY JOURNAL ♡
+      </button>
+
+      <div class="opening-music">
+        <label>🎵 Opening Music</label>
+        <input type="file" id="openingFile" accept="audio/*">
+        <audio id="openingAudio" controls></audio>
+      </div>
+
+      <p class="small">
+        made with love and little memories ♡
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- MAIN JOURNAL -->
+  <main id="app" class="hidden">
+
+    <header class="header">
+
+      <div class="decoration">🌷 🎀 🧸 🦢</div>
+
+      <h1 id="mainTitle">Daily Routine</h1>
+
+      <p id="mainSubtitle">
+        My Routine During the Holidays
+      </p>
+
+      <p id="currentDate"></p>
+
+      <nav class="navigation">
+        <button onclick="showSection('journal')">Journal</button>
+        <button onclick="showSection('calendarSection')">Calendar</button>
+        <button onclick="showSection('books')">My Books</button>
+        <button onclick="showSection('music')">Music</button>
+        <button onclick="showSection('settings')">Settings</button>
+      </nav>
+
+    </header>
+
+
+    <!-- JOURNAL -->
+    <section id="journal">
+
+      <div class="panel motivation">
+        <h2>☁️ A Little Motivation</h2>
+        <p id="motivation"></p>
+        <button onclick="newMotivation()">Another reminder ♡</button>
+      </div>
+
+
+      <!-- DATE -->
+      <div class="panel">
+
+        <h2>🗓 My Journal Date</h2>
+
+        <div class="date-controls">
+          <button onclick="moveDate(-1)">←</button>
+          <input type="date" id="datePicker">
+          <button onclick="moveDate(1)">→</button>
+          <button onclick="todayDate()">Today</button>
+        </div>
+
+      </div>
+
+
+      <div class="grid">
+
+        <!-- WEATHER -->
+        <div class="panel">
+          <h2>🌤 Weather Today</h2>
+          <p id="weather">Loading weather...</p>
+          <button onclick="getWeather()">Refresh weather</button>
+        </div>
+
+
+        <!-- MOOD -->
+        <div class="panel">
+
+          <h2>🌸 Mood Today</h2>
+
+          <div class="moods">
+
+            <button class="mood">🥰</button>
+            <button class="mood">😊</button>
+            <button class="mood">😴</button>
+            <button class="mood">🥺</button>
+            <button class="mood">😎</button>
+            <button class="mood">🤍</button>
+            <button class="mood">😭</button>
+            <button class="mood">🌷</button>
+
+          </div>
+
+          <p id="moodResult">Choose your mood ♡</p>
+
+        </div>
+
+      </div>
+
+
+      <!-- SCHEDULE -->
+      <div class="panel">
+
+        <h2>⏰ Today's Schedule</h2>
+
+        <div class="add-row">
+          <input type="time" id="scheduleTime">
+          <input type="text" id="scheduleName" placeholder="What will I do?">
+          <button onclick="addSchedule()">＋</button>
+        </div>
+
+        <div id="scheduleList"></div>
+
+      </div>
+
+
+      <!-- ACTIVITIES -->
+      <div class="panel">
+
+        <h2>☑ My Daily Activities</h2>
+
+        <div class="add-row">
+          <input type="text" id="taskInput" placeholder="Add a little activity...">
+          <button onclick="addTask()">＋ Add</button>
+        </div>
+
+        <div id="taskList"></div>
+
+        <p id="taskProgress"></p>
+
+        <div class="progress">
+          <div id="taskBar"></div>
+        </div>
+
+      </div>
+
+
+      <!-- MEMORIZING -->
+      <div class="panel">
+
+        <h2>🧠 Target Memorizing Today</h2>
+
+        <input id="memorize" placeholder="What do I want to memorize?">
+
+        <textarea id="memorizeNote" placeholder="My memorizing progress..."></textarea>
+
+      </div>
+
+
+      <!-- WATER -->
+      <div class="panel">
+
+        <h2>💧 Drink Your Water!</h2>
+
+        <p>My goal: 8 glasses a day.</p>
+
+        <div id="water" class="water"></div>
+
+        <p id="waterCount">0 / 8 glasses</p>
+
+        <div class="progress">
+          <div id="waterBar"></div>
+        </div>
+
+      </div>
+
+
+      <!-- SPECIAL AND BAD -->
+      <div class="grid">
+
+        <div class="panel">
+          <h2>✨ Special Things Today</h2>
+          <textarea id="special" placeholder="Something that made me smile..."></textarea>
+        </div>
+
+        <div class="panel">
+          <h2>☁️ Not-so-good Things</h2>
+          <textarea id="bad" placeholder="It's okay to have a difficult day..."></textarea>
+        </div>
+
+      </div>
+
+
+      <!-- DAILY DIARY -->
+      <div class="panel">
+
+        <h2>🎀 Daily Routine Diary</h2>
+
+        <textarea id="diary" class="big-textarea" placeholder="Today was..."></textarea>
+
+        <div class="decoration">
+          🌷 🐻 🦢 🍓 🧸 🎀
+        </div>
+
+      </div>
+
+
+      <!-- TOMORROW -->
+      <div class="panel">
+
+        <h2>🌙 Tomorrow's Schedule</h2>
+
+        <div class="add-row">
+          <input type="time" id="tomorrowTime">
+          <input id="tomorrowName" placeholder="Plan for tomorrow...">
+          <button onclick="addTomorrow()">＋</button>
+        </div>
+
+        <div id="tomorrowList"></div>
+
+      </div>
+
+
+      <!-- SONG -->
+      <div class="panel">
+
+        <h2>🎵 Song for Today</h2>
+
+        <input id="songName" placeholder="Song title / artist">
+
+        <input type="file" id="songFile" accept="audio/*">
+
+        <audio id="songAudio" controls></audio>
+
+      </div>
+
+
+      <!-- REFLECTION -->
+      <div class="panel">
+
+        <h2>💌 A Little Note to Myself</h2>
+
+        <textarea id="reflection" placeholder="What did I learn today?"></textarea>
+
+        <button class="primary" onclick="saveDay()">
+          SAVE MY DAY TO BOOKSHELF ♡
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- CALENDAR -->
+    <section id="calendarSection" class="hidden">
+
+      <div class="panel">
+
+        <h2>🗓 My Memory Calendar</h2>
+
+        <div class="month-controls">
+          <button onclick="changeMonth(-1)">←</button>
+          <h3 id="monthTitle"></h3>
+          <button onclick="changeMonth(1)">→</button>
+        </div>
+
+        <div id="calendar" class="calendar"></div>
+
+        <p class="small">
+          Click a date to write a description and mark it.
+        </p>
+
+        <div id="calendarDescription"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BOOKSHELF -->
+    <section id="books" class="hidden">
+
+      <div class="panel">
+
+        <h2>📚 My Little Bookshelf</h2>
+
+        <p>Every day is a page worth keeping. ♡</p>
+
+        <button class="primary" onclick="createBook()">
+          ＋ CREATE A NEW BOOK
+        </button>
+
+        <div id="bookshelf" class="bookshelf"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BOOK READER -->
+    <section id="reader" class="hidden">
+
+      <div class="panel">
+
+        <button onclick="showSection('books')">← Back to Bookshelf</button>
+
+        <button onclick="editCurrentBook()">✎ Edit Book</button>
+
+        <div class="book-stage">
+
+          <div class="book-spread">
+
+            <div class="book-page" id="leftPage"></div>
+
+            <div class="book-page" id="rightPage"></div>
+
+          </div>
+
+        </div>
+
+        <div class="flip-controls">
+
+          <button onclick="flipPage(-1)">← Previous</button>
+
+          <span id="pageCount"></span>
+
+          <button onclick="flipPage(1)">Next →</button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- MUSIC -->
+    <section id="music" class="hidden">
+
+      <div class="panel">
+        <h2>🎧 My Music Corner</h2>
+        <p>Enjoy your favorite songs while writing your memories. ♡</p>
+        <button onclick="showSection('journal')">Back to Journal</button>
+      </div>
+
+    </section>
+
+
+    <!-- SETTINGS -->
+    <section id="settings" class="hidden">
+
+      <div class="panel">
+
+        <h2>🎀 Personalize My Diary</h2>
+
+        <label>Diary Title</label>
+        <input id="settingTitle">
+
+        <label>Diary Subtitle</label>
+        <input id="settingSubtitle">
+
+        <button onclick="saveSettings()">Save Settings ♡</button>
+
+      </div>
+
+
+      <div class="panel">
+
+        <h2>💾 My Journal Backup</h2>
+
+        <button onclick="downloadBackup()">⬇ Download Backup</button>
+
+        <label>Restore Backup</label>
+
+        <input type="file" id="backupFile" accept=".json">
+
+        <button onclick="restoreBackup()">Restore Backup</button>
+
+      </div>
+
+    </section>
+
+
+    <!-- BOOK EDITOR -->
+    <div id="editor" class="modal hidden">
+
+      <div class="panel editor-content">
+
+        <h2>🎀 Customize Your Book</h2>
+
+        <label>Book Title</label>
+        <input id="editTitle">
+
+        <label>Cover Style</label>
+
+        <select id="editCover">
+          <option value="">Pink Coquette 🌷</option>
+          <option value="cover-green">Sage Garden 🌿</option>
+          <option value="cover-lilac">Lilac Dream 🦢</option>
+          <option value="cover-blue">Blue Sky ☁️</option>
+          <option value="cover-peach">Peach Blossom 🍑</option>
+        </select>
+
+        <label>Cover Picture</label>
+        <input type="file" id="coverFile" accept="image/*">
+
+        <label>Cover Sticker</label>
+        <div id="stickerPicker" class="stickers"></div>
+
+        <div id="pageEditors"></div>
+
+        <button class="primary" onclick="saveBookEdit()">SAVE CHANGES ♡</button>
+
+        <button onclick="closeEditor()">CANCEL</button>
+
+      </div>
+
+    </div>
+
+
+    <footer>
+      Made with love, flowers and little memories 🌷
+    </footer>
+
+  </main>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
